@@ -119,6 +119,32 @@ def test_old_holiday_cache_requires_reinterpretation(tmp_path,monkeypatch):
     assert calls==[2026]
 
 
+def test_forward_only_holiday_api_allows_past_year_weekdays(tmp_path, monkeypatch):
+    from order_desk import calendar as calendar_mod
+
+    payload = [
+        {"Name": "國曆新年開始交易日", "Date": "1160104", "Description": "國曆新年開始交易。"},
+        {"Name": "開國紀念日", "Date": "1160101", "Description": "依規定放假1日。"},
+    ]
+
+    class _Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps(payload).encode()
+
+    monkeypatch.setattr(calendar_mod.urllib.request, "urlopen", lambda *a, **k: _Resp())
+    cal = TwseCalendar(tmp_path / "calendar.json")
+    assert cal.is_trading_day(date(2026, 12, 4))
+    assert not cal.is_trading_day(date(2026, 12, 5))
+    assert cal.is_trading_day(date(2027, 1, 4))
+    assert not cal.is_trading_day(date(2027, 1, 1))
+
+
 def test_missing_trade_account_cannot_be_treated_as_selected_account(monkeypatch):
     b=adapter(monkeypatch);b.api=NS(update_status=lambda a:None,list_trades=lambda:[trade(None)])
     with pytest.raises(BrokerError,match='account'): b.reconcile_orders()

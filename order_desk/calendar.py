@@ -72,6 +72,7 @@ class TwseCalendar:
             raise CalendarUnavailable("TWSE holiday API returned no rows")
         holidays: set[str] = set()
         trading_days: set[str] = set()
+        response_years: set[int] = set()
         for row in payload:
             if not isinstance(row, dict):
                 raise CalendarUnavailable("TWSE holiday API returned an invalid row")
@@ -79,8 +80,9 @@ class TwseCalendar:
             if not isinstance(raw_date, str):
                 raise CalendarUnavailable("TWSE holiday API row has no date")
             parsed = _holiday_date(raw_date, year)
+            response_years.add(parsed.year)
             if parsed.year != year:
-                raise CalendarUnavailable(f"TWSE holiday response is for {parsed.year}, not {year}")
+                continue
             text = str(row.get('Name') or row.get('name') or '') + str(row.get('Description') or '')
             closed = any(word in text for word in ('無交易', '停止交易', '休市'))
             open_marker = any(word in text for word in ('開始交易', '最後交易', '恢復交易', '照常交易', '補行交易'))
@@ -88,6 +90,14 @@ class TwseCalendar:
                 trading_days.add(parsed.isoformat())
             else:
                 holidays.add(parsed.isoformat())
+        if not holidays and not trading_days:
+            if response_years and year < min(response_years):
+                holidays = set()
+                trading_days = set()
+            else:
+                raise CalendarUnavailable(
+                    f"TWSE holiday response is for {sorted(response_years)}, not {year}"
+                )
         value = {
             "schema_version": 2,
             "source": TWSE_HOLIDAY_URL,

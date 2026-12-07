@@ -1,23 +1,23 @@
 {
-  "bundle_id": "super-alpha-4-2026-11-27",
+  "bundle_id": "super-alpha-4-2026-12-04",
   "revision": 1,
-  "effective_at": "2026-11-30T00:00:00+08:00",
-  "expires_at": "2026-12-07T00:00:00+08:00",
-  "data_as_of": "2026-11-27",
+  "effective_at": "2026-12-07T00:00:00+08:00",
+  "expires_at": "2026-12-14T00:00:00+08:00",
+  "data_as_of": "2026-12-04",
   "strategies": [
     {
       "strategy_id": "super_alpha_4",
       "weights": [
         {"ticker": "2385", "weight": 0.15},
-        {"ticker": "2388", "weight": 0.15},
         {"ticker": "3037", "weight": 0.15},
-        {"ticker": "2301", "weight": 0.138195998857},
-        {"ticker": "6139", "weight": 0.118663865829},
-        {"ticker": "6442", "weight": 0.088580514434},
-        {"ticker": "2327", "weight": 0.082134242924},
-        {"ticker": "2368", "weight": 0.041468067975},
-        {"ticker": "8046", "weight": 0.040660477767},
-        {"ticker": "3665", "weight": 0.040296832214}
+        {"ticker": "3665", "weight": 0.15},
+        {"ticker": "6139", "weight": 0.15},
+        {"ticker": "2388", "weight": 0.145683185797},
+        {"ticker": "2301", "weight": 0.092566569157},
+        {"ticker": "2368", "weight": 0.040437561261},
+        {"ticker": "3017", "weight": 0.040437561261},
+        {"ticker": "6691", "weight": 0.040437561261},
+        {"ticker": "8046", "weight": 0.040437561261}
       ]
     }
   ]
